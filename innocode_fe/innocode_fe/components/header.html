@@ -1,0 +1,43 @@
+<style>
+    *{
+        margin: 0px;
+        padding: 0px;
+        box-sizing: border-box;
+    }
+    .navbar {
+        background-color: #fff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    .navbar a {
+        text-decoration: none;
+        color: #333;
+        padding: 0 15px;
+        font-weight: 700;
+    }
+</style>
+
+<body>
+    <div class="navbar" style="position: fixed;width: 100vw;">
+        <div class="logo">
+            <h2>
+                <img src="/assets/images/logo.png" alt="FPT Education Logo" style="height: 50px; vertical-align: middle;">
+
+            </h2>
+        </div>
+        <div class="nav-links">
+            <a href="/index.html" onclick="addPoint(event)">Trang chủ</a>
+            <a href="/pages/course.html?id=1" onclick="addPoint(event)">Trí Tuệ Nhân Tạo</a>
+            <a href="/pages/course.html?id=2" onclick="addPoint(event)">Công nghệ bán dẫn</a>
+            <a href="/pages/course.html?id=3" onclick="addPoint(event)">Chuyển đổi số</a>
+            <a href="/pages/course.html?id=4" onclick="addPoint(event)">Công nghệ ô tô số (xe điện)</a>
+            <a href="/pages/course.html?id=5" onclick="addPoint(event)">Môi trường xanh</a>
+        </div>
+    </div>
+</body>

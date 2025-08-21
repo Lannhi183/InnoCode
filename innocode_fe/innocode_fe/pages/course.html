@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPT Education</title>
+    <link rel="shortcut icon" href="https://th.bing.com/th/id/OIP.bPt0cF5DBUiR5XLux9d0zgHaEd?rs=1&pid=ImgDetMain"
+        type="image/x-icon" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            position: relative;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            animation: slideIn 1s ease-out;
+            overflow: hidden;
+        }
+
+        .header video,
+        .header img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+            position: relative;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 20px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .content {
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .content .section {
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+            flex: 1 1 calc(33% - 40px);
+            min-width: 300px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .content .section img {
+            width: 100%;
+            height: auto;
+        }
+
+        .content .section h3 {
+            padding: 15px;
+            color: #1A237E;
+        }
+
+        .content .section p {
+            padding: 0 15px 15px 15px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .footer {
+            background-color: #1A237E;
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+
+    <div class="header" id="dynamic-header" style="height: 900px;">
+        <!-- Dynamic content will be inserted here -->
+    </div>
+    <div class="content">
+        <!-- News content will be dynamically inserted here -->
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="/scripts/footer.js"></script>
+    <script src="/scripts/header.js"></script>
+    <script>
+        // Function to get cateID from URL
+        function getCateIDFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return Number(urlParams.get('id'));
+        }
+
+        // Function to fetch news data from API
+        async function fetchNewsData() {
+            try {
+                const response = await fetch('http://localhost:49329/api/New');
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const data = await response.json();
+                console.log(data)
+                return data;
+            } catch (error) {
+                console.error('There has been a problem with your fetch operation:', error);
+            }
+        }
+
+        // Function to display news items
+        function displayNews(newsItems) {
+            const contentDiv = document.querySelector('.content');
+            contentDiv.innerHTML = '';
+
+            newsItems.forEach(item => {
+                const section = document.createElement('div');
+                section.className = 'section';
+
+                const link = document.createElement('a');
+                link.href = `/pages/description.html?id=${item.id}`;
+
+                const img = document.createElement('img');
+                img.style.maxHeight = '240px';
+                img.src = item.imgUrl;
+                img.alt = item.title;
+
+                const title = document.createElement('h3');
+                title.textContent = item.title;
+
+                const description = document.createElement('p');
+                description.textContent = item.shortDescription;
+
+                link.appendChild(img);   
+                link.appendChild(title);
+                section.appendChild(link);
+                section.appendChild(description);
+
+                contentDiv.appendChild(section);
+            });
+        }
+
+        // Function to display header based on cateID
+        function displayHeader(cateID) {
+            const headerDiv = document.getElementById('dynamic-header');
+            let headerContent = '';
+
+            switch (cateID) {
+                case 1:
+                    headerContent = `
+                        <video autoplay muted loop>
+                            <source src="/assets/images/Y2meta.app-PGS.TS.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <h1>Trí Tuệ Nhân Tạo (AI)</h1>
+                    `;
+                    break;
+                case 2:
+                    headerContent = `
+                        <video autoplay muted loop>
+                            <source src="/assets/images/y2meta.com.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <h1>Vi mạch bán dẫn</h1>
+                    `;
+                    break;
+                case 3:
+                    headerContent = `
+                        <video autoplay muted loop>
+                            <source src="/assets/images/cds.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <h1>Chuyển đổi số</h1>
+                    `;
+                    break;
+                case 4:
+                    headerContent = `
+                        <img src="/assets/images/oto.jfif" alt="Electric Car Innovation">
+                        <h1>Đổi mới trong công nghệ ô tô điện</h1>
+                    `;
+                    break;
+                case 5:
+                    headerContent = `
+                        <img src="/assets/images/mtxanh.jfif" alt="Electric Car Innovation">
+                        <h1>Môi trường xanh</h1>
+                    `;
+                    break;
+                default:
+                    headerContent = `
+                        <video autoplay muted loop>
+                            <source src="/assets/images/banner5.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <h1>Another Title 5</h1>
+                    `;
+                    break;
+            }
+
+            headerDiv.innerHTML = headerContent;
+        }
+
+        // Initialize the page
+        async function init() {
+            const cateID = getCateIDFromURL();
+            displayHeader(cateID);
+            const newsData = await fetchNewsData();
+
+            if (newsData && cateID) {
+                const filteredNews = newsData.filter(item => item.cateID === cateID);
+                displayNews(filteredNews);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
